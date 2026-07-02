@@ -1,7 +1,7 @@
 [project]
 name = "pytorch-mcp"
-version = "0.1.0"
-description = "A Model Context Protocol server for PyTorch operations"
+version = "0.2.0"
+description = "A Model Context Protocol server for PyTorch 2.12 documentation retrieval"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -35,6 +35,7 @@ dev = [
 
 [project.scripts]
 pytorch-mcp = "pytorch_mcp:main"
+pytorch-mcp-docs = "pytorch_mcp:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -42,6 +43,10 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["pytorch_mcp"]
+artifacts = ["pytorch_mcp/data/sample.db"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"pytorch_mcp/data/sample.db" = "pytorch_mcp/data/sample.db"
 
 [tool.ruff]
 line-length = 100
